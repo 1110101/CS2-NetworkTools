@@ -21,6 +21,18 @@ namespace NetworkTools.Systems.Tools.Utils {
         /// <summary>End node entity in path-ordered direction.</summary>
         public Entity EndNodeEntity;
 
+        /// <summary>
+        ///     Curve position on <see cref="StartNodeEntity" /> when that is an edge to start from
+        ///     the middle of, rather than a node.
+        /// </summary>
+        public float StartSplitPosition;
+
+        /// <summary>
+        ///     Curve position on <see cref="EndNodeEntity" /> when that is an edge to end in the
+        ///     middle of, rather than a node.
+        /// </summary>
+        public float EndSplitPosition;
+
         /// <summary>True if the edge's native direction matches the path direction.</summary>
         public bool IsForward;
 

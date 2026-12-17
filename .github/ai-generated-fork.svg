@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 110" width="900" height="110" role="img" aria-label="AI GENERATED FORK">
+  <title>AI GENERATED FORK</title>
+  <defs>
+    <linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#ff0000"/>
+      <stop offset="0.1667" stop-color="#ff9900"/>
+      <stop offset="0.3333" stop-color="#e6e600"/>
+      <stop offset="0.5" stop-color="#00cc33"/>
+      <stop offset="0.6667" stop-color="#0099ff"/>
+      <stop offset="0.8333" stop-color="#9933ff"/>
+      <stop offset="1" stop-color="#ff0000"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="900 0" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <text x="450" y="80" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="76" fill="url(#rgb)">AI GENERATED FORK</text>
+</svg>

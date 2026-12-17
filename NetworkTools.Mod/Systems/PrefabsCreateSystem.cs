@@ -83,7 +83,7 @@ namespace NetworkTools.Systems {
 
             CreateToolPrefab("AddNode",    "add.svg",      "node",       new NT_AddNodeTool(),    IsToolActive(true));
             CreateToolPrefab("RemoveNode", "remove.svg",   "node",       new NT_RemoveNodeTool(), IsToolActive(true));
-            CreateToolPrefab("SlideNode",  "move.svg",     "node",       new NT_SlideNodeTool(),  IsToolActive(false));
+            CreateToolPrefab("SlideNode",  "move.svg",     "node",       new NT_SlideNodeTool(),  IsToolActive(true));
             CreateToolPrefab("SuperNode",  "super.svg",    "node",       new NT_SuperNodeTool(),  IsToolActive(true));
             CreateToolPrefab("ShapeSlope", "slope.svg",    "shape",      new NT_ShapeSlopeTool(), IsToolActive(true));
             CreateToolPrefab("ShapeCurve", "curve.svg",    "shape",      new NT_ShapeCurveTool(), IsToolActive(true));

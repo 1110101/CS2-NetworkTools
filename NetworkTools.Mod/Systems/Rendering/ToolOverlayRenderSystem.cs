@@ -156,6 +156,7 @@ namespace NetworkTools.Systems {
                 NT_AddNodeToolSystem        => m_AddNodeQuery,
                 NT_RemoveNodeToolSystem     => m_RemoveNodeQuery,
                 NT_SuperNodeToolSystem      => m_StatefulNodeQuery,
+                NT_SlideNodeToolSystem      => m_StatefulNodeQuery,
                 NT_ConnectToolSystem        => m_StatefulNodeQuery,
                 NT_PathSelectionToolSystem  => m_StatefulNodeQuery,
                 _ => null
@@ -175,6 +176,7 @@ namespace NetworkTools.Systems {
                 NT_AddNodeToolSystem       => ScheduleAddNodeRender(inputDeps, tempOriginals, visibleEntities, overlayBuffer),
                 NT_RemoveNodeToolSystem    => ScheduleRemoveNodeRender(inputDeps, visibleEntities, overlayBuffer),
                 NT_SuperNodeToolSystem     => ScheduleStatefulNodesRender(inputDeps, visibleEntities, overlayBuffer),
+                NT_SlideNodeToolSystem     => ScheduleStatefulNodesRender(inputDeps, visibleEntities, overlayBuffer),
                 NT_ConnectToolSystem       => ScheduleStatefulNodesRender(inputDeps, visibleEntities, overlayBuffer),
                 NT_PathSelectionToolSystem => ScheduleStatefulNodesRender(inputDeps, visibleEntities, overlayBuffer),
                 _ => throw new NotImplementedException($"No render job implemented for tool type: {tool.GetType().Name}")

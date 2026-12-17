@@ -24,7 +24,7 @@ Note: Tools are still in development. Features may be missing or be incomplete.
 **Node Tools**
 * **Add Node** -- Click on any edge to insert a new intermediate node.
 * **Remove Node** -- Click a node to remove it from a segment.
-* **Slide Node** *(coming soon)* -- Drag a node along its parent curve without changing the curve's shape.
+* **Slide Node** -- Grab a node between two segments and slide it along them, keeping the shape of the road.
 * **Super Node** -- Select and merge multiple nodes into a single large intersection.
 
 **Shape Tools**

@@ -45,7 +45,7 @@ namespace NetworkTools.Systems.Tools.Utils {
                     m_Elevation     = new float2(e.StartNodeElevation),
                     m_Flags         = e.StartNodeFlags,
                     m_ParentMesh    = -1,
-                    m_SplitPosition = 0,
+                    m_SplitPosition = e.StartSplitPosition,
                 },
                 m_EndPosition = new CoursePos {
                     m_Entity        = e.EndNodeEntity,
@@ -55,7 +55,7 @@ namespace NetworkTools.Systems.Tools.Utils {
                     m_Elevation     = new float2(e.EndNodeElevation),
                     m_Flags         = e.EndNodeFlags,
                     m_ParentMesh    = -1,
-                    m_SplitPosition = 0,
+                    m_SplitPosition = e.EndSplitPosition,
                 },
             });
 

@@ -358,12 +358,39 @@ namespace NetworkTools.Systems.Tools {
                     // start centred on their anchor (their value is a radius/direction, not a position).
                     // Gated on the anchor having a primary handle to match the legacy create-time
                     // recenter; the value-change path (OnDependencyChanged) recenters regardless after.
+                    // A rotation handle is recentred whether or not its anchor has a handle of its own:
+                    // it is created at its value, which is a direction, so it would otherwise sit by
+                    // the world origin instead of round the node it turns.
                     if (isBare && (entry.Spec is CircleHandle || entry.Spec is RotationHandle)
                         && source is Float3Parameter anchor
-                        && m_ParameterHandles.TryGetValue(anchor, out var anchorEntities) && anchorEntities.Count > 0) {
+                        && (entry.Spec is RotationHandle
+                            || (m_ParameterHandles.TryGetValue(anchor, out var anchorEntities) && anchorEntities.Count > 0))) {
                         EntityManager.SetComponentData(entity, new NT_HandlePosition { Position = anchor.Value });
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        ///     Re-resolves the axis every axis-locked position handle slides on. The axis is resolved
+        ///     when the handle is built; call this when what it derives from has changed since.
+        /// </summary>
+        protected internal void RefreshAxisConstraints() {
+            if (m_HandleEntries == null) return;
+
+            foreach (var pair in m_HandleEntries) {
+                if (pair.Value.Spec is not PositionHandle ph
+                    || ph.ConstraintOrigin == null
+                    || ph.ConstraintAxis == null
+                    || !EntityManager.Exists(pair.Key)
+                    || !EntityManager.HasComponent<NT_HandleConstraints>(pair.Key)) {
+                    continue;
+                }
+
+                var axisDir = ph.ConstraintAxis(this);
+                if (math.lengthsq(axisDir) < 0.0001f) continue;
+
+                EntityManager.SetComponentData(pair.Key, NT_HandleConstraints.AxisOnly(axisDir, ph.ConstraintOrigin(this)));
             }
         }
 

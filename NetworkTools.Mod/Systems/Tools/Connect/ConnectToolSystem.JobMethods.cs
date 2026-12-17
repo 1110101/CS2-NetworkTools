@@ -12,13 +12,23 @@ namespace NetworkTools.Systems.Tools.Connect {
 
     using Unity.Entities;
     using Unity.Jobs;
+    using Unity.Mathematics;
 
     public partial class NT_ConnectToolSystem {
         /// <summary>
         ///     Builds a Burst-compatible snapshot struct from the current parameter values and contextual state.
         /// </summary>
         internal ConnectJobConfig BuildJobConfig() {
+            var loop = Mode.Value == ConnectMode.Loop && m_SelectedNodes.IsCreated && m_SelectedNodes.Length >= 2;
+
             return new ConnectJobConfig {
+                StartAnchorEdge                = loop ? m_LoopStartAnchor : Entity.Null,
+                StartAnchorPosition            = m_LoopStartAnchorPosition,
+                EndAnchorEdge                  = loop ? m_LoopEndAnchor : Entity.Null,
+                EndAnchorPosition              = m_LoopEndAnchorPosition,
+                MergeEndsFree                  = true,
+                StartMergeOffset               = loop ? m_LoopStartMerge : float3.zero,
+                EndMergeOffset                 = loop ? m_LoopEndMerge : float3.zero,
                 StartPosition                  = StartPosition.Value,
                 EndPosition                    = EndPosition.Value,
                 StartDirection                 = StartDirection.Value,
@@ -36,7 +46,11 @@ namespace NetworkTools.Systems.Tools.Connect {
                 ComplexMidStartControlPointPosition = ComplexMidStartControlPointPosition.Value,
                 ComplexMidEndControlPointPosition   = ComplexMidEndControlPointPosition.Value,
                 LoopRadiusFactor               = LoopRadiusFactor.Value,
-                LoopArcSide                    = LoopArc.Value,
+                Shape                          = LoopShapeMode.Value,
+                LoopRampGrade                  = LoopGrade.Value,
+                LoopHeight                     = LoopHeight.Value,
+                LoopOval                       = LoopOval.Value,
+                LoopFlatten                    = LoopFlatten.Value,
             };
         }
 
@@ -61,7 +75,7 @@ namespace NetworkTools.Systems.Tools.Connect {
 
             var jobHandle = new CreateDefinitionsJob {
                 Mode = Mode.Value,
-                Config = BuildJobConfig(),
+                Config = BuildHuggingJobConfig(),
                 SelectedNodeEntities = m_SelectedNodes,
                 NetPrefabEntity = netPrefabEntity,
                 NetLanePrefabEntity = netLanePrefabEntity,

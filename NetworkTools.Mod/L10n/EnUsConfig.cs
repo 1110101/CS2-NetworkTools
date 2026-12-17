@@ -133,6 +133,11 @@ namespace NetworkTools.L10n {
                 // ### SlideNode - Metadata
                 { "NetworkTools.Tools.SlideNode.Name", "Slide Node" },
                 { "NetworkTools.Tools.SlideNode.Description", "Allows sliding nodes along existing edges." },
+                // ### SlideNode - Hint Tooltips
+                { "Common.ACTION[NetworkTools.HintTooltip.SlideNode.Select]", "Select a node to slide" },
+                { "Common.ACTION[NetworkTools.HintTooltip.SlideNode.Grab]", "Grab node" },
+                { "Common.ACTION[NetworkTools.HintTooltip.SlideNode.Apply]", "Place node" },
+                { "Common.ACTION[NetworkTools.HintTooltip.SlideNode.Release]", "Release node" },
 
                 // ## SuperNode
                 // ### SuperNode - Metadata
@@ -250,9 +255,18 @@ namespace NetworkTools.L10n {
                 { "NetworkTools.UI.Connect.ComplexCurve", "Complex Curve" },
                 { "NetworkTools.UI.Connect.Loop", "Loop" },
                 { "NetworkTools.UI.Connect.LoopRadius", "Loop Radius" },
-                { "NetworkTools.UI.Connect.LoopArcSide", "Arc Side" },
-                { "NetworkTools.UI.Connect.LoopOuterArc", "Outer" },
-                { "NetworkTools.UI.Connect.LoopInnerArc", "Inner" },
+                { "NetworkTools.UI.Connect.LoopShape", "Loop Shape" },
+                { "NetworkTools.UI.Connect.LoopShapeOrthogonal", "Orthogonal (90° corner)" },
+                { "NetworkTools.UI.Connect.LoopShapeCrossing", "Crossing (270° loop)" },
+                { "NetworkTools.UI.Connect.LoopShapeUTurn", "U-Turn (180° half circle)" },
+                { "NetworkTools.UI.Connect.LoopShapeStacked", "Stacked (270° on viaduct)" },
+                { "NetworkTools.UI.Connect.LoopGrade", "Design Grade" },
+                { "NetworkTools.UI.Connect.LoopRadiusMeters", "Radius" },
+                { "NetworkTools.UI.Connect.LoopOval", "Oval" },
+                { "NetworkTools.UI.Connect.LoopFlatten", "Flatten" },
+                { "NetworkTools.UI.Connect.LoopHug", "Hug Roads" },
+                { "NetworkTools.UI.Connect.FreeControlPoints", "Free Control Points" },
+                { "NetworkTools.UI.Connect.LoopHeight", "Height Offset" },
 
                 // ## Parallel Tool
                 { "NetworkTools.UI.Parallel.HorizontalOffset", "Horizontal Offset" },
